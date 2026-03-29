@@ -1,0 +1,70 @@
+project_name: bdd10k_night_to_day_cyclegan
+seed: 42
+
+data:
+  raw_root: data
+  processed_root: output/prepared_bdd10k
+  labels_json: null
+  use_label_timeofday_if_available: true
+  file_extensions: [".jpg", ".jpeg", ".png"]
+  splits: ["train", "val", "test"]
+  hash_duplicates_within_split: true
+  report_cross_split_duplicates: true
+  min_width: 512
+  min_height: 256
+  classification:
+    method: kmeans2_margin
+    resize_width: 160
+    resize_height: 90
+    dark_threshold: 0.20
+    bright_threshold: 0.70
+    ambiguous_margin: 0.08
+    keep_ambiguous: true
+    random_state: 42
+
+model:
+  generator_channels: 64
+  discriminator_channels: 64
+  num_res_blocks: 9
+
+train:
+  image_height: 256
+  image_width: 448
+  load_height: 286
+  load_width: 480
+  batch_size: 1
+  num_workers: 4
+  epochs: 50
+  decay_start_epoch: 25
+  learning_rate: 0.0002
+  betas: [0.5, 0.999]
+  lambda_cycle: 10.0
+  lambda_identity: 5.0
+  pool_size: 50
+  amp: true
+  log_interval: 50
+  sample_interval: 5
+  validation_interval: 1
+  save_best_every: 5
+  resume_checkpoint: null
+  selection_metric: auto
+  max_train_batches: null
+  max_val_batches: 100
+
+inference:
+  checkpoint: output/checkpoints/best.pt
+  generate_splits: ["val", "test"]
+  save_side_by_side: true
+
+evaluation:
+  paired_reference_root: null
+  effectiveness_night_image: images/night.jpg
+  effectiveness_day_image: images/day.jpg
+  metrics: ["mse", "rmse", "psnr"]
+
+output:
+  root: output
+  checkpoints_dir: output/checkpoints
+  samples_dir: output/samples
+  generated_dir: output/generated
+  reports_dir: output/reports

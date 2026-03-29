@@ -1,0 +1,32 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments and local tooling caches
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Editor and OS files
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Local environment files and logs
+.env
+*.log
+
+# Large datasets and generated artifacts
+data/
+output/
+cyclegan.zip
+*.pt
+*.pth
+*.ckpt
+*.onnx

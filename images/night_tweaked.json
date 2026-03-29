@@ -1,0 +1,30 @@
+{
+  "input_image": "images\\night.jpg",
+  "tweaked_image": "images\\night_tweaked.jpg",
+  "comparison_image": "images\\night_tweaked_compare.jpg",
+  "settings": {
+    "gamma": 0.88,
+    "brightness": 0.03,
+    "contrast": 1.08,
+    "saturation": 1.03,
+    "warmth": 0.02,
+    "shadow_lift": 0.18,
+    "clahe_clip_limit": 2.0,
+    "clahe_grid_size": 8,
+    "denoise_strength": 3,
+    "sharpen_amount": 0.22,
+    "sharpen_sigma": 1.0
+  },
+  "model_test": {
+    "input_image": "images\\night_tweaked.jpg",
+    "checkpoint": "output\\checkpoints\\latest.pt",
+    "output_dir": "output\\generated\\single_pair_latest",
+    "generated_image": "output\\generated\\single_pair_latest\\images\\night_tweaked_latest.png",
+    "reference_image": "images\\day.jpg",
+    "mean_mse": 0.1009925901889801,
+    "mean_rmse": 0.3177933136316435,
+    "mean_psnr": 9.957104891687292,
+    "metrics_csv": "output\\generated\\single_pair_latest\\metrics\\per_image_metrics.csv",
+    "comparison_image": "output\\generated\\single_pair_latest\\comparisons\\night_tweaked_latest.png"
+  }
+}
